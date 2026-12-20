@@ -1,0 +1,44 @@
+---
+- block: # Need privilege escalation
+  - name: Ensure podman-package keyring is installed on Debian hosts
+    get_url:
+      url: https://andrewtheguy.github.io/podman-package/podman-package.gpg
+      dest: /etc/apt/keyrings/podman-package.gpg
+  - name: Ensure podman-package repository is added on Debian hosts
+    vars:
+      codenames: "{{ [
+        {'devuan_codename': 'excalibur', 'debian_codename': 'trixie'},
+        {'devuan_codename': 'daedalus', 'debian_codename': 'bookworm'},
+        {'devuan_codename': 'chimaera', 'debian_codename': 'bullseye'},
+        {'devuan_codename': 'beowulf', 'debian_codename': 'buster'},
+        {'devuan_codename': 'ascii', 'debian_codename': 'stretch'},
+        {'devuan_codename': 'jessie', 'debian_codename': 'jessie'}
+       ]| items2dict(key_name='devuan_codename', value_name='debian_codename') }}"
+    deb822_repository:
+      name: podman-package
+      components:
+        - main
+        - extra
+      signed_by: /etc/apt/keyrings/podman-package.gpg
+      suites: "{{ codenames[ansible_lsb.codename] | default(ansible_lsb.codename) }}"
+      types: deb
+      uris: https://andrewtheguy.github.io/podman-package
+  - name: Ensure podman is installed on Debian hosts
+    package: name="{{ item }}"
+    with_items:
+      - podman
+      - passt
+      - crun
+      - conmon
+  become: true
+- block: # podman-compose
+  - name: Ensure pipx is installed on Debian hosts
+    apt: name=pipx
+  - name: Ensure podman-compose is installed on Debian hosts
+    community.general.pipx:
+      name: podman-compose
+      global: true
+    notify:
+      - podman-compose is installed
+  when: install_podman_compose == true
+  become: true

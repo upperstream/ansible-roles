@@ -1,0 +1,4 @@
+---
+- fail: "This role does not support OS family {{ ansible_os_family }} - Distribution {{ ansible_distributin }}"
+  when: ansible_os_family not in ['Darwin', 'Debian']
+- include_tasks: podman_{{ ansible_os_family | lower }}.yml

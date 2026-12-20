@@ -1,0 +1,8 @@
+---
+- name: Ensure podman is installed on macOS
+  package: podman
+- name: Ensure podman-compose is installed on macOS
+  package: podman-compose
+  notify:
+    - podman-compose is installed
+  when: install_podman_compose == true

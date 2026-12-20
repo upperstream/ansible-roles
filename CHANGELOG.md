@@ -35,6 +35,9 @@
       replace it.
     * Fine-grained rule configuration with support for restricting
       commands, arguments, target user, and password requirements.
+  * [podman](podman/README.md): New roll install [Podman][] and
+    [podman-compose].  Currently targets Debian family including Ubuntu,
+    and macOS hosts.
 * Changed
   * Prevent false positive signal of `changed` when checking status of:
     * [desktop](desktop/README.md):
@@ -87,6 +90,9 @@
   * [wireguard](wireguard/README.md): Corrected the problem that an
     empty line was inserted into the configuration file everytime
     ansible-playbook is executed.
+
+[Podman]: https://podman.io/
+[podman-compose]: https://github.com/containers/podman-compose
 
 ## [20260621][]
 

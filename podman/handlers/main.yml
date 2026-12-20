@@ -1,0 +1,10 @@
+---
+- name: podman-compose is installed
+  debug:
+    msg:
+      - "Add `compose_providers = [\"podman-compose\"]` to the `[engines]` section"
+      - "in container.conf in order to select podman-compose as"
+      - "the external compose provider."
+      - "See containers.conf(1) for the location of the configuration file."
+      - "Alternatively the environment variable `PODMAN_COMPOSE_PROVIDER` can specify"
+      - "the provider."
