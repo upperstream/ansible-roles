@@ -65,6 +65,8 @@
       cmd: /sbin/vboxconfig
       creates: "/usr/lib/modules/{{ ansible_kernel }}/misc/vboxdrv.ko"
     when: "ansible_system == 'Linux' and ansible_os_family not in ['Archlinux', 'Artix Linux']"
+    register: vbox_kernel_module_install_status
+    failed_when: "'There were problems setting up VirtualBox' in vbox_kernel_module_install_status.stderr"
   when: ansible_os_family not in ['Darwin', 'Windows']
   become: true
 - name: Ensure VirtualBox is installed on macOS hosts
