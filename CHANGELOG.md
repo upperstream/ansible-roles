@@ -53,6 +53,8 @@
       * Vagrant
       * Update VirtualBox default version to 7.2.
       * Add error handling for VirtualBox kernel module installation.
+      * Install Vagrant VirtualBox plugin when VirtualBox and Vagrant
+        are installed.
   * base:
     * Following changes are added to `users_to_create`:
       * new property `password_lock` to `users_to_create`, which locks

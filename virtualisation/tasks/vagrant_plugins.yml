@@ -26,3 +26,16 @@
     - name: Ensure Vagrant VMware plugin is installed
       command: vagrant plugin install vagrant-vmware-desktop
   when: vagrant_installed is defined and vagrant_installed == true and vmware_installed is defined and vmware_installed == true
+
+- name: Install Vagrant VirtualBox plugin
+  block:
+  - name: Test if Vagrant VirtualBox plugin is already installed
+    shell: vagrant plugin list | grep '^virtualbox ' >/dev/null 2>&1
+    register: vagrant_virtualbox_plusin_installed
+    ignore_errors: true
+    check_mode: no
+    changed_when: false
+  - name: Ensure Vagrant VirtualBox plugin is installed
+    command: vagrant plugin install virtualbox
+    when: vagrant_virtualbox_plusin_installed.rc != 0
+  when: virtualbox_installed == true

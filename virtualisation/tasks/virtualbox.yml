@@ -60,6 +60,10 @@
         {'os_family': 'FreeBSD', 'package': 'virtualbox-ose'}
        ]| items2dict(key_name='os_family', value_name='package')}}"
     register: virtualbox_install_test
+  - name: Test if VirtualBox is installed on non- Arch Linux hosts
+    set_fact:
+      virtualbox_installed: true
+    when: virtualbox_install_test['failed'] == false
   - name: Ensure VirtualBox kernel modules are compiled on non- Arch Linux hosts
     command:
       cmd: /sbin/vboxconfig
@@ -69,17 +73,25 @@
     failed_when: "'There were problems setting up VirtualBox' in vbox_kernel_module_install_status.stderr"
   when: ansible_os_family not in ['Darwin', 'Windows']
   become: true
-- name: Ensure VirtualBox is installed on macOS hosts
-  homebrew_cask:
-    name: virtualbox
-    sudo_password: "{{ ansible_become_pass }}"
-  register: virtualbox_install_test
+
+- block: # macOS
+  - name: Ensure VirtualBox is installed on macOS hosts
+    homebrew_cask:
+      name: virtualbox
+      sudo_password: "{{ ansible_become_pass }}"
+    register: virtualbox_install_test
+  - name: Test if VirtualBox is installed on macOS
+    set_fact:
+      virtualbox_installed: true
+    when: virtualbox_install_test['failed'] == false
   when: ansible_system == 'Darwin'
-- name: Ensure VirtualBox is installed on Windows hosts
-  package: name=virtualbox
-  register: virtualbox_install_test
+
+- block: # Windows
+  - name: Ensure VirtualBox is installed on Windows hosts
+    package: name=virtualbox
+    register: virtualbox_install_test
+  - name: Test if VirtualBox is installed on Windows
+    set_fact:
+      virtualbox_installed: true
+    when: virtualbox_install_test['failed'] == false
   when: ansible_os_family == 'Windows'
-- name: Test if VirtualBox is installed
-  set_fact:
-    virtualbox_installed: true
-  changed_when: virtualbox_install_test.failed == false
