@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased][]
+## [20261230][]
 
 * Added
   * [backup](backup/README.md): New role to install backup scripts and
@@ -354,7 +354,7 @@
     of Visual Studio Code on Red Hat hosts
   * [packer](packer/README.md): Add support for Fedora host
 
-[Unreleased]:
+[20261230]:
   https://github.com/upperstream/ansible-roles/compare/20260621...HEAD
 [20260621]:
   https://github.com/upperstream/ansible-roles/compare/20260102...20260621
